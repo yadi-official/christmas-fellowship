@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0B2019">
 <title>Christmas Fellowship 초대장</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Christmas Fellowship 초대장">
-<meta property="og:description" content="12월 19일 토요일 오후 4시, 성탄의 기쁨을 함께 나눕니다.">
+<meta property="og:title" content="Merry Christmas, 초대합니다">
+<meta property="og:description" content="12월 19일 토요일 오후 4시, 같이 모여요.">
 <meta property="og:image" content="https://yadi-official.github.io/christmas-fellowship/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,17 +198,16 @@
   <header class="hero">
     <p class="year">2026 &nbsp;성탄</p>
     <div class="rule"></div>
-    <h1 class="title">Christmas<br>Fellowship</h1>
-    <p class="subtitle">성탄 감사 교제</p>
+    <h1 class="title">Merry<br>Christmas</h1>
+    <p class="subtitle">Christmas Fellowship</p>
   </header>
 
   <section class="greet">
-    <p class="to"><span class="name" id="who">소중한 당신</span>께서<br>함께해 주시길 바라며<br>이렇게 초대합니다</p>
+    <p class="to"><span class="name" id="who">여러분</span>,<br>초대합니다</p>
     <p class="lead">
-      한 해 동안 함께 걸어온 걸음에 감사하며,<br>
-      찬양과 이야기, 따뜻한 저녁 식사로<br>
-      성탄의 기쁨을 나누려고 합니다.<br>
-      편안한 마음으로 오셔서 함께 해 주세요.
+      12월 19일 토요일,<br>
+      같이 모여서 찬양하고 밥 먹어요.<br>
+      편하게 오세요!
     </p>
   </section>
 
@@ -225,7 +224,7 @@
 
   <section class="program" aria-label="순서">
     <h2 class="sec-title">이날의 순서</h2>
-    <p class="sec-sub">모이는 곳부터 저녁 식사까지 안내해 드려요.</p>
+    <p class="sec-sub">이렇게 진행해요.</p>
 
     <div class="block">
       <h3>친교 및 간식 <em>퓨어베슬</em></h3>
@@ -252,14 +251,13 @@
     <div class="block">
       <h3>저녁 식사 교제 <em>퓨어베슬</em></h3>
       <ul class="tl">
-        <li><b>함께 저녁 식사</b><span></span></li>
+        <li><b>같이 저녁 먹어요</b><span></span></li>
       </ul>
     </div>
   </section>
 
   <section class="closing">
-    <p>따뜻한 마음으로<br>기다리고 있겠습니다.</p>
-    <p class="verse">"보라 내가 모든 백성에게 미칠<br>큰 기쁨의 좋은 소식을 너희에게 전하노라"<br>누가복음 2:10</p>
+    <p>그날 만나요!</p>
   </section>
 
   <div class="village" aria-hidden="true">
@@ -282,8 +280,8 @@
   function renderName(raw) {
     var n = (raw || '').trim().slice(0, 20);
     var suffix = /[가-힣]$/.test(n) ? '님' : '';
-    document.getElementById('who').textContent = n ? n + suffix : '소중한 당신';
-    document.title = n ? n + suffix + ', 성탄 교제에 초대합니다' : 'Christmas Fellowship 초대장';
+    document.getElementById('who').textContent = n ? n + suffix : '여러분';
+    document.title = n ? n + suffix + ', 초대합니다' : 'Merry Christmas, 초대합니다';
   }
   window.renderName = renderName;
   renderName(new URLSearchParams(window.location.search).get('name'));
