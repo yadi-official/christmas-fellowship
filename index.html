@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E2E25">
+<meta name="theme-color" content="#0B2019">
 <title>Christmas Fellowship 초대장</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christmas Fellowship 초대장">
+<meta property="og:description" content="12월 19일 토요일 오후 4시, 성탄의 기쁨을 함께 나눕니다.">
+<meta property="og:image" content="https://yadi-official.github.io/christmas-fellowship/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <!--
   [편집 가이드]
-  - 이름: 링크 뒤에 ?name=이름 을 붙이면 그 사람 이름으로 초대합니다.
-    예) christmas-fellowship-invite-v3-village.html?name=김하늘
-    이름이 없으면 "여러분"으로 보입니다.
-  - 문구: 아래 HTML의 .lead, .card, .foot 부분에서 바로 고치세요.
-  - 연락처: id="contact" 부분을 바꾸세요.
+  - 사람 이름: 링크 뒤에 ?name=이름 (maker.html 에서 쉽게 만들 수 있어요)
+  - 문구는 아래 body 안에서 바로 수정하세요.
+  - 연락처/지도: 맨 아래 script 의 CONFIG 에 적으면 자동으로 나타납니다.
 -->
 <style>
   :root {
-    --green-top: #0B2019;
+    --night: #0B2019;
     --green: #0E2E25;
     --green-soft: #17453A;
     --gold: #E9C77E;
@@ -24,263 +30,312 @@
     --berry: #B8362A;
     --snow: #EEF4F2;
     --ink: #1B1A14;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { min-height: 100%; }
   body {
-    background: var(--green-top);
+    background: var(--night);
     color: var(--cream);
-    font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+    font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    word-break: keep-all;
   }
-
   .page {
     position: relative;
-    min-height: 100svh;
     max-width: 430px;
     margin: 0 auto;
-    padding: 64px 26px 0;
-    display: flex;
-    flex-direction: column;
     overflow: hidden;
     background:
-      radial-gradient(80% 40% at 50% 100%, rgba(233, 199, 126, .22) 0%, rgba(233, 199, 126, 0) 70%),
-      linear-gradient(180deg, var(--green-top) 0%, var(--green) 58%, var(--green-soft) 100%);
+      radial-gradient(90% 30% at 50% 0%, rgba(233, 199, 126, .10) 0%, rgba(233, 199, 126, 0) 70%),
+      linear-gradient(180deg, var(--night) 0%, var(--green) 45%, var(--green-soft) 100%);
   }
 
-  /* falling snow: decorative */
-  .snow { position: absolute; inset: 0; pointer-events: none; }
+  /* snow: decorative, fixed to the page */
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .snow i {
-    position: absolute; top: -12px;
-    border-radius: 50%;
-    background: var(--snow);
-    opacity: .75;
+    position: absolute; top: -12px; border-radius: 50%;
+    background: var(--snow); opacity: .7;
     animation: fall linear infinite;
   }
   @keyframes fall {
     from { transform: translate3d(0, 0, 0); }
-    to   { transform: translate3d(16px, 115svh, 0); }
+    to   { transform: translate3d(16px, 2400px, 0); }
   }
+  section, header, footer { position: relative; z-index: 1; }
 
+  /* ---------- hero ---------- */
+  .hero { padding: 76px 28px 12px; }
+  .year {
+    font-family: var(--serif); font-weight: 500; font-size: 15px;
+    letter-spacing: .18em; color: var(--gold-soft); opacity: .9;
+  }
+  .rule { width: 36px; height: 1px; background: var(--gold); margin: 18px 0 22px; opacity: .8; }
   .title {
-    position: relative;
-    font-size: clamp(58px, 16.5vw, 72px);
-    font-weight: 900;
-    line-height: .95;
-    letter-spacing: -0.045em;
+    font-family: var(--serif); font-weight: 900;
+    font-size: clamp(46px, 13.6vw, 58px); line-height: 1.04; letter-spacing: -0.03em;
     color: var(--gold);
-    text-shadow: 0 0 28px rgba(233, 199, 126, .25);
+    text-shadow: 0 0 30px rgba(233, 199, 126, .22);
   }
-  .to {
-    position: relative;
-    margin-top: 24px;
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-  }
-  .to span { color: var(--gold-soft); }
-  .lead {
-    position: relative;
-    margin-top: 12px;
-    font-size: 16px;
-    line-height: 1.65;
-    color: rgba(255, 246, 228, .85);
-    max-width: 30ch;
+  .subtitle {
+    margin-top: 14px; font-family: var(--serif); font-weight: 500;
+    font-size: 17px; letter-spacing: .12em; color: var(--cream); opacity: .9;
   }
 
-  /* the invitation card: cream paper with a gold frame and a wax seal */
-  .card-wrap { position: relative; margin-top: 30px; }
-  .card {
-    position: relative;
-    background: var(--cream);
-    color: var(--ink);
-    border-radius: 18px;
-    padding: 8px 22px;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, .4);
-    animation: rise 1s cubic-bezier(.2, .8, .2, 1) .2s both;
+  /* ---------- greeting ---------- */
+  .greet { padding: 40px 28px 6px; }
+  .to {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 24px; line-height: 1.5; letter-spacing: -0.02em;
   }
-  .card::before {
-    content: "";
-    position: absolute; inset: 7px;
-    border: 1px solid rgba(184, 54, 42, .35);
-    border-radius: 12px;
-    pointer-events: none;
+  .to .name { color: var(--gold); }
+  .lead {
+    margin-top: 16px; font-size: 15.5px; line-height: 1.9;
+    color: rgba(255, 246, 228, .84);
   }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+
+  /* ---------- info card ---------- */
+  .info-wrap { position: relative; padding: 38px 24px 0; }
   .seal {
-    position: absolute; z-index: 2; top: -18px; right: 20px;
+    position: absolute; z-index: 3; top: 20px; right: 40px;
     width: 46px; height: 46px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #D9503F 0%, var(--berry) 60%, #8E2319 100%);
     box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
     display: grid; place-items: center;
   }
   .seal svg { width: 22px; height: 22px; }
-  .row {
+  .card {
     position: relative;
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    gap: 12px;
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(184, 54, 42, .18);
-    align-items: baseline;
+    background: var(--cream); color: var(--ink);
+    border-radius: 18px; padding: 12px 24px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, .4);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 7px;
+    border: 1px solid rgba(184, 54, 42, .32); border-radius: 12px; pointer-events: none;
+  }
+  .row {
+    display: grid; grid-template-columns: 56px 1fr; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid rgba(184, 54, 42, .16); align-items: baseline;
   }
   .row:last-child { border-bottom: 0; }
-  .row span { font-size: 13px; font-weight: 800; color: var(--berry); }
-  .row b { font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; }
+  .row span { font-size: 13px; font-weight: 700; color: var(--berry); }
+  .row b { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .row small { display: block; margin-top: 2px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: rgba(27, 26, 20, .62); }
 
-  /* snowy village along the bottom, like the reference */
-  .village {
-    position: relative;
-    margin: 44px -26px 0;
-    height: 210px;
+  /* ---------- program ---------- */
+  .program { padding: 56px 28px 0; }
+  .sec-title {
+    font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: -0.02em;
+    color: var(--gold);
   }
+  .sec-sub { margin-top: 6px; font-size: 14px; color: rgba(255, 246, 228, .66); }
+
+  .block { margin-top: 28px; }
+  .block h3 {
+    font-family: var(--serif); font-weight: 700; font-size: 16px; color: var(--cream);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .block h3 em { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--gold-soft); opacity: .85; }
+
+  .tl { list-style: none; margin-top: 12px; position: relative; padding-left: 26px; }
+  .tl::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px;
+    background: linear-gradient(180deg, rgba(233, 199, 126, .15), rgba(233, 199, 126, .6), rgba(233, 199, 126, .15));
+  }
+  .tl li { position: relative; padding: 11px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .tl li::before {
+    content: ""; position: absolute; left: -26px; top: 19px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--night); border: 1.5px solid var(--gold);
+  }
+  .tl li b { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .tl li span { font-size: 14px; color: var(--gold-soft); text-align: right; }
+  .tl li.time b { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--gold); min-width: 52px; }
+  .tl li.time span { color: var(--cream); font-size: 16px; font-family: var(--serif); font-weight: 700; flex: 1; text-align: left; margin-left: 4px; }
+
+  .main-list { counter-reset: n; }
+  .main-list li::before { background: var(--gold); border-color: var(--gold); }
+  .main-list li b::before {
+    counter-increment: n; content: counter(n); display: inline-block; width: 22px;
+    font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--gold); opacity: .9; vertical-align: 1px;
+  }
+
+  /* ---------- closing + village ---------- */
+  .closing { padding: 64px 28px 0; text-align: center; }
+  .closing p { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.85; color: var(--cream); }
+  .closing .verse { margin-top: 14px; font-family: var(--sans); font-size: 13px; color: rgba(255, 246, 228, .6); line-height: 1.7; }
+
+  .village { position: relative; z-index: 1; margin-top: 40px; height: 210px; }
   .village svg { display: block; width: 100%; height: 100%; }
   .window { animation: glow 4s ease-in-out infinite; }
-  @keyframes glow {
-    0%, 100% { opacity: .88; }
-    50%      { opacity: 1; }
-  }
+  @keyframes glow { 0%, 100% { opacity: .88; } 50% { opacity: 1; } }
 
   .foot {
-    position: relative;
-    text-align: center;
-    padding: 18px 0 28px;
-    margin: 0 -26px;
-    background: #0A1F19;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--cream);
+    position: relative; z-index: 1; background: #0A1F19; text-align: center;
+    padding: 18px 28px 34px; font-size: 14px; line-height: 1.8; color: rgba(255, 246, 228, .85);
   }
-  .foot b { color: var(--gold); font-weight: 800; }
+  .foot a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .foot .sep { display: inline-block; width: 10px; }
+  .foot[hidden] { display: none; }
+  .foot-pad { background: #0A1F19; height: 24px; position: relative; z-index: 1; }
+
+  /* entrance: one quiet moment for the card */
+  .card { animation: rise 1s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .card { animation: none; }
-    .window { animation: none; }
+    .card, .window { animation: none; }
     .snow { display: none; }
   }
 </style>
 </head>
 <body>
-<main class="page">
+<main class="page" id="page">
   <div class="snow" id="snow" aria-hidden="true"></div>
 
-  <h1 class="title">Christmas<br>Fellowship</h1>
+  <header class="hero">
+    <p class="year">2026 &nbsp;성탄</p>
+    <div class="rule"></div>
+    <h1 class="title">Christmas<br>Fellowship</h1>
+    <p class="subtitle">성탄 감사 교제</p>
+  </header>
 
-  <p class="to"><span id="who">여러분</span>, 성탄 교제에 초대합니다</p>
-  <p class="lead">한 해를 함께 마무리하며, 따뜻한 밥 한 끼와 이야기, 노래로 성탄을 나눠요.</p>
+  <section class="greet">
+    <p class="to"><span class="name" id="who">소중한 당신</span>께서<br>함께해 주시길 바라며<br>이렇게 초대합니다</p>
+    <p class="lead">
+      한 해 동안 함께 걸어온 걸음에 감사하며,<br>
+      찬양과 이야기, 따뜻한 저녁 식사로<br>
+      성탄의 기쁨을 나누려고 합니다.<br>
+      편안한 마음으로 오셔서 함께 해 주세요.
+    </p>
+  </section>
 
-  <div class="card-wrap">
+  <section class="info-wrap" aria-label="모임 정보">
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path fill="#FFF6E4" d="M12 2.5l2.7 6.2 6.8.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.5 1.6-6.7-5.2-4.5 6.8-.6z"/></svg>
     </div>
-    <section class="card" aria-label="모임 정보">
-      <div class="row"><span>날짜</span><b>12월 19일 토요일</b></div>
-      <div class="row"><span>시간</span><b>오후 4시</b></div>
-      <div class="row"><span>장소</span><b>MD room<br>Navigator building</b></div>
+    <div class="card">
+      <div class="row"><span>일시</span><b>2026년 12월 19일 토요일<small>오후 4시</small></b></div>
+      <div class="row"><span>장소</span><b>마가실<small>Navigator building</small></b></div>
       <div class="row"><span>모임</span><b>Christmas Fellowship</b></div>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section class="program" aria-label="순서">
+    <h2 class="sec-title">이날의 순서</h2>
+    <p class="sec-sub">모이는 곳부터 저녁 식사까지 안내해 드려요.</p>
+
+    <div class="block">
+      <h3>친교 및 간식 <em>퓨어베슬</em></h3>
+      <ul class="tl">
+        <li class="time"><b>4:00</b><span>퓨어베슬에서 만나요</span></li>
+        <li class="time"><b>4:20</b><span>마가실로 이동</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>성탄 모임 <em>마가실</em></h3>
+      <ul class="tl main-list">
+        <li><b>찬양</b><span>이승우 · 3곡</span></li>
+        <li><b>사회 및 기도</b><span>제니쉬</span></li>
+        <li><b>성탄 율동</b><span>보금 · 아린</span></li>
+        <li><b>형제들 스킷</b><span></span></li>
+        <li><b>형제들 송</b><span></span></li>
+        <li><b>자매 스킷</b><span></span></li>
+        <li><b>메시지</b><span></span></li>
+        <li><b>그레이스 기프트</b><span></span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>저녁 식사 교제 <em>퓨어베슬</em></h3>
+      <ul class="tl">
+        <li><b>함께 저녁 식사</b><span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p>따뜻한 마음으로<br>기다리고 있겠습니다.</p>
+    <p class="verse">"보라 내가 모든 백성에게 미칠<br>큰 기쁨의 좋은 소식을 너희에게 전하노라"<br>누가복음 2:10</p>
+  </section>
 
   <div class="village" aria-hidden="true">
     <svg id="village" viewBox="0 0 390 210" preserveAspectRatio="xMidYMax slice"></svg>
   </div>
 
-  <p class="foot">편하게 와 주세요. 문의 <b id="contact">[연락처]</b></p>
+  <footer class="foot" id="foot" hidden></footer>
+  <div class="foot-pad" id="footpad"></div>
 </main>
 
 <script>
-  // 이름 표시: ?name=이름 을 읽어서 넣습니다.
+  /* ===== 여기만 고치면 연락처/지도가 나타납니다 (비워두면 숨김) ===== */
+  var CONFIG = {
+    contact: '',      // 예) '제니쉬 010-0000-0000'
+    mapUrl: '',       // 예) 네이버/카카오 지도 링크
+    mapLabel: '길 찾기'
+  };
+
+  // 이름: ?name=이름
   function renderName(raw) {
     var n = (raw || '').trim().slice(0, 20);
     var suffix = /[가-힣]$/.test(n) ? '님' : '';
-    document.getElementById('who').textContent = n ? n + suffix : '여러분';
+    document.getElementById('who').textContent = n ? n + suffix : '소중한 당신';
+    document.title = n ? n + suffix + ', 성탄 교제에 초대합니다' : 'Christmas Fellowship 초대장';
   }
   window.renderName = renderName;
   renderName(new URLSearchParams(window.location.search).get('name'));
 
-  var NS = 'http://www.w3.org/2000/svg';
+  (function footer() {
+    var f = document.getElementById('foot'), parts = [];
+    if (CONFIG.contact) parts.push('문의 ' + CONFIG.contact.replace(/</g, '&lt;'));
+    if (CONFIG.mapUrl) parts.push('<a href="' + CONFIG.mapUrl + '" target="_blank" rel="noopener">' + CONFIG.mapLabel + '</a>');
+    if (parts.length) { f.innerHTML = parts.join('<span class="sep"></span>'); f.hidden = false; document.getElementById('footpad').style.display = 'none'; }
+  })();
 
-  // 1) snowy village: back pines, houses with warm windows, front pines, snow ground
-  (function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  (function village() {
     var svg = document.getElementById('village');
     function add(tag, attrs, cls) {
       var el = document.createElementNS(NS, tag);
       for (var k in attrs) el.setAttribute(k, attrs[k]);
       if (cls) el.setAttribute('class', cls);
-      svg.appendChild(el);
-      return el;
+      svg.appendChild(el); return el;
     }
-    function pts(list) {
-      return list.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
-    }
+    function pts(l) { return l.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
     function pine(x, baseY, h, fill) {
       var w = h * 0.5, t = baseY - h;
-      add('polygon', { fill: fill, points: pts([
-        [x, t], [x + w * 0.34, t + h * 0.36], [x + w * 0.2, t + h * 0.36],
-        [x + w * 0.5, t + h * 0.7], [x - w * 0.5, t + h * 0.7],
-        [x - w * 0.2, t + h * 0.36], [x - w * 0.34, t + h * 0.36]
-      ]) });
-      add('rect', { x: (x - 3).toFixed(1), y: (baseY - h * 0.12).toFixed(1), width: 6, height: (h * 0.12).toFixed(1), fill: fill });
+      add('polygon', { fill: fill, points: pts([[x, t], [x + w * .34, t + h * .36], [x + w * .2, t + h * .36], [x + w * .5, t + h * .7], [x - w * .5, t + h * .7], [x - w * .2, t + h * .36], [x - w * .34, t + h * .36]]) });
+      add('rect', { x: (x - 3).toFixed(1), y: (baseY - h * .12).toFixed(1), width: 6, height: (h * .12).toFixed(1), fill: fill });
     }
-    function house(x, baseY, w, h, body, doorColor) {
-      var roofH = w * 0.42;
-      var top = baseY - h;
-      // roof
+    function house(x, baseY, w, h, body, door) {
+      var roofH = w * .42, top = baseY - h;
       add('polygon', { fill: '#0A1F19', points: pts([[x - 6, top + 2], [x + w / 2, top - roofH], [x + w + 6, top + 2]]) });
-      // snow on roof
-      add('polygon', { fill: '#EEF4F2', points: pts([[x - 6, top + 2], [x + w / 2, top - roofH], [x + w / 2 + 6, top - roofH + 8], [x + w * 0.2, top - 2]]) });
-      // body
+      add('polygon', { fill: '#EEF4F2', points: pts([[x - 6, top + 2], [x + w / 2, top - roofH], [x + w / 2 + 6, top - roofH + 8], [x + w * .2, top - 2]]) });
       add('rect', { x: x, y: top, width: w, height: h, fill: body });
-      // windows (warm)
-      add('rect', { x: x + w * 0.16, y: top + h * 0.22, width: w * 0.22, height: w * 0.22, fill: '#FFB547' }, 'window');
-      add('rect', { x: x + w * 0.62, y: top + h * 0.22, width: w * 0.22, height: w * 0.22, fill: '#FFB547' }, 'window');
-      // door
-      add('rect', { x: x + w * 0.42, y: baseY - h * 0.42, width: w * 0.16, height: h * 0.42, fill: doorColor });
+      add('rect', { x: x + w * .16, y: top + h * .22, width: w * .22, height: w * .22, fill: '#FFB547' }, 'window');
+      add('rect', { x: x + w * .62, y: top + h * .22, width: w * .22, height: w * .22, fill: '#FFB547' }, 'window');
+      add('rect', { x: x + w * .42, y: baseY - h * .42, width: w * .16, height: h * .42, fill: door });
     }
-
-    // back hill
     add('path', { d: 'M0 120 Q100 92 200 116 T390 108 V210 H0Z', fill: '#15392F' });
-
-    // back pines
-    pine(18, 140, 60, '#103027');
-    pine(352, 142, 66, '#103027');
-    pine(372, 150, 46, '#103027');
-
-    // back row of houses
-    house(40, 150, 46, 30, '#1B4A3E', '#B8362A');
-    house(292, 150, 44, 28, '#1B4A3E', '#E9C77E');
-
-    // front row of houses
-    house(94, 168, 60, 38, '#0C2A22', '#B8362A');
-    house(170, 166, 54, 34, '#0C2A22', '#E9C77E');
-    house(236, 170, 58, 36, '#0C2A22', '#B8362A');
-
-    // snow ground
+    pine(18, 140, 60, '#103027'); pine(352, 142, 66, '#103027'); pine(372, 150, 46, '#103027');
+    house(40, 150, 46, 30, '#1B4A3E', '#B8362A'); house(292, 150, 44, 28, '#1B4A3E', '#E9C77E');
+    house(94, 168, 60, 38, '#0C2A22', '#B8362A'); house(170, 166, 54, 34, '#0C2A22', '#E9C77E'); house(236, 170, 58, 36, '#0C2A22', '#B8362A');
     add('path', { d: 'M0 176 Q120 164 230 178 T390 172 V210 H0Z', fill: '#E7EFF2' });
-
-    // front pines
-    pine(26, 196, 96, '#0A1F19');
-    pine(360, 198, 102, '#0A1F19');
-    pine(140, 200, 50, '#0A1F19');
+    pine(26, 196, 96, '#0A1F19'); pine(360, 198, 102, '#0A1F19'); pine(140, 200, 50, '#0A1F19');
   })();
 
-  // 2) falling snow
-  (function () {
+  (function snow() {
     var box = document.getElementById('snow');
-    for (var i = 0; i < 26; i++) {
-      var f = document.createElement('i');
-      var size = 2 + Math.random() * 4;
-      f.style.width = size + 'px';
-      f.style.height = size + 'px';
+    for (var i = 0; i < 34; i++) {
+      var f = document.createElement('i'), s = 2 + Math.random() * 4;
+      f.style.width = s + 'px'; f.style.height = s + 'px';
       f.style.left = (Math.random() * 100).toFixed(1) + '%';
-      f.style.animationDuration = (10 + Math.random() * 12).toFixed(1) + 's';
-      f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
-      f.style.opacity = (0.4 + Math.random() * 0.45).toFixed(2);
+      f.style.animationDuration = (16 + Math.random() * 16).toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random() * 30).toFixed(1) + 's';
+      f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
       box.appendChild(f);
     }
   })();
