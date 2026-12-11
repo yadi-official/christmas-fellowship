@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>초대 링크 만들기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0B2019; color: #FFF6E4; font-family: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 22px 60px; }
+  h1 { font-size: 24px; font-weight: 800; color: #E9C77E; letter-spacing: -0.02em; }
+  p.help { margin-top: 10px; font-size: 15px; line-height: 1.7; color: rgba(255, 246, 228, .78); }
+  label { display: block; margin-top: 26px; font-size: 14px; font-weight: 700; color: #F3DFAE; }
+  textarea {
+    width: 100%; margin-top: 10px; min-height: 130px; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid rgba(233, 199, 126, .4); background: #0E2E25; color: #FFF6E4;
+    font: inherit; font-size: 17px; line-height: 1.7; resize: vertical;
+  }
+  textarea:focus { outline: 2px solid #E9C77E; outline-offset: 1px; }
+  .list { margin-top: 24px; display: grid; gap: 10px; }
+  .item { background: #FFF6E4; color: #1B1A14; border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+  .item b { font-size: 17px; }
+  .item small { grid-column: 1; font-size: 12px; color: rgba(27, 26, 20, .55); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item button { grid-row: 1 / span 2; grid-column: 2; }
+  button { font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 10px; padding: 10px 14px; background: #B8362A; color: #FFF6E4; cursor: pointer; }
+  button.done { background: #1E6B52; }
+  .all { margin-top: 16px; width: 100%; background: #E9C77E; color: #1B1A14; padding: 14px; font-size: 16px; }
+  .empty { margin-top: 24px; font-size: 14px; color: rgba(255, 246, 228, .55); }
+  .preview { margin-top: 22px; font-size: 14px; }
+  .preview a { color: #E9C77E; }
+</style>
+</head>
+<body>
+<main>
+  <h1>초대 링크 만들기</h1>
+  <p class="help">이름을 한 줄에 한 명씩 적으세요. 이름마다 링크가 만들어지고, 복사 버튼을 누르면 카톡에 붙여 넣을 문구가 복사돼요.</p>
+
+  <label for="names">이름 (한 줄에 한 명)</label>
+  <textarea id="names" placeholder="김하늘&#10;이도윤&#10;박서연" autofocus></textarea>
+
+  <div class="list" id="list"></div>
+  <p class="empty" id="empty">이름을 적으면 여기에 나와요.</p>
+  <button class="all" id="all" hidden>전체 복사 (이름: 링크)</button>
+  <p class="preview" id="preview" hidden></p>
+</main>
+
+<script>
+  var base = location.href.replace(/maker\.html.*$/, '');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function link(name) { return base + '?name=' + encodeURIComponent(name); }
+  function message(name) {
+    var suffix = /[가-힣]$/.test(name) ? '님' : '';
+    return name + suffix + ', 성탄 교제에 초대합니다.\n12월 19일 토요일 오후 4시\n' + link(name);
+  }
+  function copy(text, btn) {
+    function ok() { var t = btn.textContent; btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(function () { btn.textContent = t; btn.classList.remove('done'); }, 1400); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { prompt('복사해 주세요', text); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function render() {
+    var names = $('names').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    var list = $('list'); list.innerHTML = '';
+    $('empty').hidden = names.length > 0; $('all').hidden = names.length === 0;
+    names.forEach(function (n) {
+      var d = document.createElement('div'); d.className = 'item';
+      var b = document.createElement('b'); b.textContent = n;
+      var s = document.createElement('small'); s.textContent = link(n);
+      var btn = document.createElement('button'); btn.textContent = '복사';
+      btn.onclick = function () { copy(message(n), btn); };
+      d.appendChild(b); d.appendChild(s); d.appendChild(btn); list.appendChild(d);
+    });
+    var first = names[0];
+    var p = $('preview');
+    if (first) { p.hidden = false; p.innerHTML = '미리보기: <a target="_blank" rel="noopener" href="' + link(first) + '">' + first + ' 초대장 열기</a>'; } else p.hidden = true;
+  }
+  $('names').addEventListener('input', render);
+  $('all').onclick = function () {
+    var names = $('names').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    copy(names.map(function (n) { return n + ': ' + link(n); }).join('\n'), $('all'));
+  };
+</script>
+</body>
+</html>
