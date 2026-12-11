@@ -53,7 +53,7 @@
   function link(name) { return base + '?name=' + encodeURIComponent(name); }
   function message(name) {
     var suffix = /[가-힣]$/.test(name) ? '님' : '';
-    return name + suffix + ', 성탄 교제에 초대합니다.\n12월 19일 토요일 오후 4시\n' + link(name);
+    return name + suffix + ', 초대합니다!\n12월 19일 토요일 오후 4시\n' + link(name);
   }
   function copy(text, btn) {
     function ok() { var t = btn.textContent; btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(function () { btn.textContent = t; btn.classList.remove('done'); }, 1400); }
